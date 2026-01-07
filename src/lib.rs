@@ -1,6 +1,8 @@
 mod task;
+mod error;
 
 use task::Task;
+use error::TaskError;
 
 pub struct TaskManager {
     tasks: Vec<Task>,
@@ -24,10 +26,10 @@ impl TaskManager {
         }
     }
 
-    pub fn complete_task(&mut self, index: usize) {
-        if let Some(task) = self.tasks.get_mut(index) {
-            task.complete();
-        }
+    pub fn complete_task(&mut self, index: usize) -> Result<(), TaskError> {
+        let task = self.tasks.get_mut(index).ok_or(TaskError::TaskNotFound)?;
+        task.complete()?;
+        Ok(())
     }
 
     pub fn list_tasks(&self) {

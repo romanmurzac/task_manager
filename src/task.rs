@@ -1,4 +1,5 @@
 use std::fmt;
+use crate::error::TaskError;
 
 enum Status {
     Pending,
@@ -18,8 +19,14 @@ impl Task {
         }
     }
 
-    pub fn complete(&mut self) {
-        self.status = Status::Completed;
+    pub fn complete(&mut self) -> Result<(), TaskError> {
+        match self.status {
+            Status::Pending => {
+                self.status = Status::Completed;
+                Ok(())
+            }
+            Status::Completed => Err(TaskError::AlreadyCompleted),
+        }
     }
 }
 

@@ -8,7 +8,25 @@ fn main() {
 
     manager.list_tasks();
 
-    manager.complete_task(0);
+    if let Err(e) = manager.complete_task(0) {
+        println!("Error: {:?}", e);
+    }
+
+    print!("\n");
+
+    manager.list_tasks();
+
+    print!("\n");
+
+    if let Err(e) = manager.complete_task(0) {
+        println!("Error: {:?}", e);
+    }
+
+    print!("\n");
+
+    if let Err(e) = manager.complete_task(2) {
+        println!("Error: {:?}", e);
+    }
 
     print!("\n");
 
