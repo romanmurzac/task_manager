@@ -1,11 +1,10 @@
-#[derive(Debug)]
+use std::fmt;
+
 enum Status {
     Pending,
     Completed,
 }
 
-#[derive(Debug)]
-#[allow(dead_code)]
 pub struct Task {
     title: String,
     status: Status,
@@ -21,5 +20,16 @@ impl Task {
 
     pub fn complete(&mut self) {
         self.status = Status::Completed;
+    }
+}
+
+impl fmt::Display for Task {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let status = match self.status {
+            Status::Pending => "[ ]",
+            Status::Completed => "[X]",
+        };
+
+        write!(f, "{} {}", status, self.title)
     }
 }

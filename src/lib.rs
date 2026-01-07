@@ -32,7 +32,7 @@ impl TaskManager {
 
     pub fn list_tasks(&self) {
         for (i, task) in self.tasks.iter().enumerate() {
-            println!("{}: {:#?}", i+1, task);
+            println!("{}: {}", i+1, task);
         }
     }
 }
