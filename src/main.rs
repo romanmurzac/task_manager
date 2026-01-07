@@ -13,4 +13,10 @@ fn main() {
     print!("\n");
 
     manager.list_tasks();
+
+    manager.remove_task(1);
+
+    print!("\n");
+
+    manager.list_tasks();
 }
