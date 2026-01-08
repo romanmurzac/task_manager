@@ -1,40 +1,15 @@
 use task_manager::TaskManager;
 
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut manager = TaskManager::new();
 
-    manager.add_task("Learn Rust struct");
+    manager.add_task("Learn Rust");
     manager.add_task("Understand Rust enums");
 
-    manager.list_tasks();
+    manager.save_to_file("tasks.txt").expect("Failed to save tasks");
 
-    if let Err(e) = manager.complete_task(0) {
-        println!("Error: {:?}", e);
-    }
+    let loaded = TaskManager::load_from_file("tasks.txt").expect("Failed to load tasks");
+    loaded.list_tasks();
 
-    print!("\n");
-
-    manager.list_tasks();
-
-    print!("\n");
-
-    if let Err(e) = manager.complete_task(0) {
-        println!("Error: {:?}", e);
-    }
-
-    print!("\n");
-
-    if let Err(e) = manager.complete_task(2) {
-        println!("Error: {:?}", e);
-    }
-
-    print!("\n");
-
-    manager.list_tasks();
-
-    manager.remove_task(1);
-
-    print!("\n");
-
-    manager.list_tasks();
+    Ok(())
 }

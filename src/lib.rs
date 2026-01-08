@@ -4,6 +4,9 @@ mod error;
 use task::Task;
 use error::TaskError;
 
+use std::fs::{File, read_to_string};
+use std::io::Write;
+
 pub struct TaskManager {
     tasks: Vec<Task>,
 }
@@ -36,5 +39,28 @@ impl TaskManager {
         for (i, task) in self.tasks.iter().enumerate() {
             println!("{}: {}", i+1, task);
         }
+    }
+
+    pub fn save_to_file(&self, path: &str) -> Result<(), TaskError> {
+        let mut file = File::create(path).map_err(|_| TaskError::IoError)?;
+
+        for task in &self.tasks {
+            writeln!(file, "{}", task.to_line()).map_err(|_| TaskError::IoError)?;
+        }
+
+        Ok(())
+    }
+
+    pub fn load_from_file(path: &str) -> Result<Self, TaskError> {
+        let content = read_to_string(path).map_err(|_| TaskError::IoError)?;
+
+        let mut tasks = Vec::new();
+
+        for line in content.lines() {
+            let task = Task::from_line(line).ok_or(TaskError::InvalidFileFormat)?;
+            tasks.push(task);
+        }
+
+        Ok(Self { tasks })
     }
 }
